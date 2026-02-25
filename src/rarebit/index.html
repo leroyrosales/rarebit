@@ -10,36 +10,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&display=swap" rel="stylesheet">
   </head>
   <body>
-  <!-- Elements are injected by JS: add a div with class matching the function name (e.g. writeNav, writeHeader). See the js files for details. -->
   <div style="text-align: center;">
-    <!-- header that has the logo image and top page navigation. don't forget to put this on every page -->
-    <div class="writeHeader"></div>
+    <comic-header></comic-header>
 
-    <!-- make sure that if you want to turn on automatically scrolling to the top of the comic when you load a new page, keep the id of this div and the variable "navScrollTo" in showcomic.js the same-->
     <div id="showComic">
-
-      <!-- write the title of the page. -->
       <div class="writePageTitle"></div>
-      <!-- write top navigation -->
       <div class="writeNav"></div>
-      <!-- write the current page of your comic -->
       <div class="writePageClickable"></div>
-      <!-- write bottom navigation -->
       <div class="writeNav"></div>
-      
     </div>
   </div>
-  <section id="authorNotes" aria-labelledby="author-notes-heading">
-    <h2 id="author-notes-heading">Author Notes</h2>
-    <div class="writeAuthorNotes"></div>
-  </section>
 
-  <footer class="writeFooter"></footer>
+  <comic-author-notes>
+    <section id="authorNotes" aria-labelledby="author-notes-heading">
+      <h2 id="author-notes-heading">Author Notes</h2>
+      <div class="comic-author-notes-content"></div>
+    </section>
+  </comic-author-notes>
 
-  <!-- really important- every js script is called here, be sure to always put them just before the closing body tag, use a defer attribute, and call them in this specific order.-->
-    <script src="js/comic_settings.js" defer></script>
-    <script src="js/comic_show.js" defer></script>
-    <script src="js/comic_header.js" defer></script>
-    <script src="js/comic_footer.js" defer></script>
+  <comic-footer></comic-footer>
+
+  <script src="js/comic_settings.js" defer></script>
+  <script src="js/comic-components.js" defer></script>
+  <script src="js/comic_show.js" defer></script>
   </body>
 </html>

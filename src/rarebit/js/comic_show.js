@@ -17,7 +17,10 @@ writePageTitle(".writePageTitle", true, " - "); //write title of page. true/fals
 
 writePageClickable(".writePageClickable",true); //show the current page. to toggle whether pages can be clicked to move to the next one, set this to true or false.
 
-writeAuthorNotes(".writeAuthorNotes");
+const notesEl = document.querySelector("comic-author-notes");
+if (notesEl && typeof pgData !== "undefined" && pgData.length >= pg) {
+  notesEl.content = pgData[pg - 1].authorNotes || "";
+}
 
 keyNav(); //enables navigation through the comic with the arrow keys and WSAD. It doesn't need a div with a class name, it automatically works. delete or comment out (add // at the beginning) here to disable.
 
@@ -30,7 +33,7 @@ function writePageClickable(div,clickable) {
         document.querySelector(div).innerHTML = `<div class="comicPage">${writePage()}</div>`; //display comic page without link
     } else if (pg < maxpg) {
         //check whether comic is on the last page
-        document.querySelector(div).innerHTML = `<div class="comicPage"><a href="?pg=${pg + 1}${navScrollTo}"/>${writePage()}</a></div>`; //display comic page and make it so that clicking it will lead you to the next page
+        document.querySelector(div).innerHTML = `<div class="comicPage"><a href="?page=${pg + 1}${navScrollTo}">${writePage()}</a></div>`;
     } else {
         document.querySelector(div).innerHTML = `<div class="comicPage">${writePage()}</div>`; //display comic page without link
     }
@@ -44,12 +47,6 @@ function writePageTitle(div,toggleNum, char) {
         //toggle whether you want to display the page number
         document.querySelector(div).innerHTML = `<h1>${pgData[pg - 1].pgNum + char + pgData[pg - 1].title}</h1>`; //char denotes a separating character between the number and the title
     }
-  }
-}
-
-function writeAuthorNotes(div) { //display author notes
-  if (pgData.length >= pg) {
-    return document.querySelector(div).innerHTML = `${pgData[pg-1].authorNotes}`
   }
 }
 
@@ -69,10 +66,10 @@ function writePage() {
     return page;
   } else if (pgData.length >= pg) { //if the array is not blank, and if its at least long enough to have an entry for the current page
 
-    altText = pgData[pg - 1].altText; //set alt text to the text defined in the array
-
-    if (pgData[pg-1].imageFiles > 1) { //if theres more than one page segment
-    for (let i = 1; i < pgData[pg-1].imageFiles+1; i++) { //for loop to put all the parts of the image on the webpage
+    altText = pgData[pg - 1].altText || "";
+    const imageFiles = pgData[pg - 1].imageFiles ?? 1;
+    if (imageFiles > 1) {
+    for (let i = 1; i < imageFiles + 1; i++) {
       partExtension = imgPart + i.toString();
       path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + ext; //reinit path (there has to be a less dumb way to do this)
       if (i > 1) {page += `<br/>`} //add line break
@@ -89,12 +86,13 @@ function writePage() {
   }
 }
 
-//debug
-console.log("array blank/not long enough? " + (pgData.length < pg));
-console.log("array length - " + pgData.length);
-console.log("current page - " + pg);
-console.log("number of page segments - " + pgData[pg-1].imageFiles);
-console.log("alt text - " + `"` + pgData[pg - 1].altText + `"`);
+//debug (only when current page has pgData)
+if (pg >= 1 && pgData.length >= pg) {
+  console.log("array length - " + pgData.length);
+  console.log("current page - " + pg);
+  console.log("number of page segments - " + (pgData[pg - 1].imageFiles ?? 1));
+  console.log("alt text - " + `"` + (pgData[pg - 1].altText || "") + `"`);
+}
 
 console.log("nav text - " + navText);
 console.log("nav image file extension - " + navExt);
@@ -126,7 +124,7 @@ function writeNav(imageToggle) {
         //FIRST BUTTON
         if (pg > 1) {
             //wait until page 2 to make button active
-            return `<a href="?pg=` + 1 + navScrollTo + `"/>` + imgOrText(imageToggle, 0) + `</a>`;
+            return `<a href="?page=1${navScrollTo}">` + imgOrText(imageToggle, 0) + `</a>`;
         } else {
             if (!imageToggle) {
                 return imgOrText(imageToggle, 0);
@@ -148,7 +146,7 @@ function writeNav(imageToggle) {
         //PREV BUTTON
         if (pg > 1) {
             //wait until page 2 to make button active
-            return `<a href="?pg=` + (pg - 1) + navScrollTo + `"/>` + imgOrText(imageToggle, 1) + `</a>`;
+            return `<a href="?page=${pg - 1}${navScrollTo}">` + imgOrText(imageToggle, 1) + `</a>`;
         } else {
             if (!imageToggle) {
                 return imgOrText(imageToggle, 1);
@@ -162,7 +160,7 @@ function writeNav(imageToggle) {
         //NEXT BUTTON
         if (pg < maxpg) {
             //only make active if not on the last page
-            return `<a href="?pg=` + (pg + 1) + navScrollTo + `"/>` + imgOrText(imageToggle, 2) + `</a>`;
+            return `<a href="?page=${pg + 1}${navScrollTo}">` + imgOrText(imageToggle, 2) + `</a>`;
         } else {
             if (!imageToggle) {
                 return imgOrText(imageToggle, 2);
@@ -176,7 +174,7 @@ function writeNav(imageToggle) {
         //LAST BUTTON
         if (pg < maxpg) {
             //only make active if not on last page
-            return `<a href="?pg=` + maxpg + navScrollTo + `"/>` + imgOrText(imageToggle, 3) + `</a>`;
+            return `<a href="?page=${maxpg}${navScrollTo}">` + imgOrText(imageToggle, 3) + `</a>`;
         } else {
             if (!imageToggle) {
                 return imgOrText(imageToggle, 3);
@@ -191,9 +189,9 @@ function writeNav(imageToggle) {
 function keyNav() {
   document.addEventListener("keydown", (e) => {
   if ((e.key == 'ArrowRight' || e.key.toLowerCase() == 'd') && pg < maxpg) { //right arrow or D goes to next page
-    window.location.href = "?pg=" + (pg + 1) + navScrollTo;
-  } else if ((e.key == "ArrowLeft" || e.key.toLowerCase() == "a") && pg > 1) { //left arrow or A goes to previous page
-    window.location.href = "?pg=" + (pg - 1) + navScrollTo;
+    window.location.href = "?page=" + (pg + 1) + navScrollTo;
+  } else if ((e.key == "ArrowLeft" || e.key.toLowerCase() == "a") && pg > 1) {
+    window.location.href = "?page=" + (pg - 1) + navScrollTo;
   } else if (e.key.toLowerCase() == "w") { //W scrolls up
     window.scrollBy({ top: -30 });
   } else if (e.key.toLowerCase() == "s") { //S scrolls down

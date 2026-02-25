@@ -13,11 +13,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- header -->
-    <div class="writeHeader"></div>
+    <comic-header></comic-header>
 
-
-    <div class="archivePage subPage" align="center">
+    <div class="archivePage subPage" style="text-align: center;">
         
         <h1>Archive</h1>
         <script>
@@ -51,13 +49,10 @@
         </div>
     </div>
     
-    <!-- footer-->
-    <div class="writeFooter"></div>
+    <comic-footer></comic-footer>
 
-<!-- really important- every js script is called here, be sure to always put them just before the closing body tag, use a defer attribute, and call them in this specific order.-->
-<script src="js/comic_header.js" defer></script>
-<script src="js/comic_settings.js" defer></script>
-<script src="js/comic_archive.js" defer></script>
-<script src="js/comic_footer.js" defer></script>
+    <script src="js/comic_settings.js" defer></script>
+    <script src="js/comic-components.js" defer></script>
+    <script src="js/comic_archive.js" defer></script>
 </body>
 </html>
