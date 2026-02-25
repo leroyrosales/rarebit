@@ -1,223 +1,706 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Rarebit | HTML Webcomic Template</title>
-        <!-- icon -->
-        <link rel="icon" href="img/icon.png" />
-        <!-- Bootstrap CSS -->
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
-            crossorigin="anonymous"
-        />
-
-        <!-- font-awesome -->
-        <script src="https://use.fontawesome.com/c0f4f0e9de.js"></script>
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" />
-
-        <!-- additional css -->
-        <link href="css/index.css" rel="stylesheet" type="text/css" media="all" />
-
-        <!-- google fonts -->
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <!-- Limelight -->
-        <link href="https://fonts.googleapis.com/css2?family=Limelight&display=swap" rel="stylesheet" />
-        <!-- Old Standard TT -->
-        <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet" />
-    </head>
-    <body>
-        <div class="container">
-            <div class="row">
-                <!-- title -->
-                <div class="col-12 text-center">
-                    <div id="logo"><img src="img/rarebitlogo.png" alt="Rarebit" class="imgFit" /></div>
-                    <h1><strong>A free, open-source WEBCOMIC TEMPLATE</strong></h1>
-                    <h2><strong>Built in HTML and JavaScript</strong></h2>
-                </div>
-            </div>
-
-            <div class="row sticky-top topButtons">
-                <hr />
-                <!-- download button -->
-                <div class="col-sm-6 col-xs-12 text-center">
-                    <div>
-                        <img src="img/rarebitlogo_fiend.png" width="60" alt="" />
-                        <a href="downloads/rarebit-1.5.zip">
-                            <button class="btn btn-lg btn-light btn-outline-dark"><i class="fa fa-download"></i> <strong>DOWNLOAD</strong></button><br />
-                        </a>
-                        <p>Latest Release: v1.5 (<a href="https://github.com/geno7/Rarebit/releases">Older Releases</a>)</p>
-                    </div>
-                </div>
-                <!-- demo -->
-                <div class="col-sm-6 col-xs-12 text-center">
-                    <div>
-                        <a href="rarebit/index.html">
-                            <button class="btn btn-lg btn-light btn-outline-dark"><i class="fas fa-code"></i> <strong>VIEW LIVE DEMO</strong></button>
-                        </a>
-                        <img src="img/rarebitlogo_guy.png" width="60" alt="" />
-                        <p>Get an idea of what Rarebit can do.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-lg-4 col-sm-12 text-center">
-                    <img src="img/comic1.png" alt="" class="imgFit2" />
-                </div>
-                <div class="col-lg-4 col-md-12 text-center">
-                    <h3>
-                        If you're a <strong>webcomic artist</strong> who wants to be in <strong>complete control</strong> of their domain and how their comic is presented, but the idea of using
-                        <strong>Tumblr</strong> or <strong>WordPress with ComicPress</strong> sounds unappetizing, <strong>Rarebit</strong> is for you.
-                    </h3>
-                </div>
-                <div class="col-lg-4 col-md-12 text-center">
-                    <img src="img/comic2.png" alt="" class="imgFit2" />
-                </div>
-                <div class="col-12 text-center">
-                    <h2><strong>No extensions needed and barely any coding experience needed</strong></h2>
-                    <p>
-                        <strong>Rarebit</strong> is an <strong>HTML Webcomic Template</strong> written in <strong>simple and extensively commented code</strong> that even an HTML/JS beginner can
-                        figure it out, but modular enough that an HTML/JS pro can make it special. Everything is done in HTML and vanilla JavaScript, you don't need Bootstrap or JQuery or anything.
-                        <strong>Just download the template and plug your comics in.</strong>
-                    </p>
-                </div>
-            </div>
-            <!-- list of features + demonstration gifs -->
-            <div class="row">
-                <h1 class="text-center"><strong>Features</strong></h1>
-                <ul>
-                    <div class="row">
-                        <div class="col-lg-7 col-md-12">
-                            <li>
-                                <strong>All ON ONE PAGE -</strong> No need to give each comic page its own HTML page - Rarebit only uses one, and it uses JS to
-                                <strong>give each page its own url</strong> by appending. This means only having to edit one page if you want to mess with the layout.
-                            </li>
-                            <li>
-                                <strong>EVERYTHING IS MADE TO BE EASILY TOGGLEABLE - </strong> including the <strong>directory</strong> where comics are kept, the <strong>file types</strong> of your
-                                comics, the <strong>naming convention</strong> of your comic files, whether to display the <strong>FIRST COMIC or the LATEST COMIC on the homepage...</strong>
-                            </li>
-                        </div>
-                        <div class="col-lg-5 col-md-12 align-self-center text-center">
-                            <img src="img/gif1.gif" class="imgFit" width="500" alt="" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-7 col-md-12">
-                            <li>
-                                <strong>LOTS OF NAVIGATION OPTIONS -</strong> let readers flip through pages with the classic <strong>FIRST, PREVIOUS, NEXT and LATEST</strong> buttons, but also give
-                                them the option to <strong>click on a page to go to the next one,</strong> or use the <strong>ARROW KEYS or WSAD</strong> to navigate. Each navigation option can be
-                                toggled on and off.
-                            </li>
-                            <li>
-                                <strong>PAGE DATA CONTROL -</strong> give <strong>each page</strong> of your comic its own unique <strong>Title, Alt Text and Author's Note section - </strong> still
-                                all on one HTML page.
-                            </li>
-                            <li>
-                                <strong>MIGRATING FROM WEBTOONS?</strong> is your comic really vertical with pages that are split into multiple separate image files? Don't worry,
-                                <strong>Rarebit supports splitting one comic page up into multiple files and displaying them as one.</strong>
-                            </li>
-                            <li>
-                                <strong>AUTOMATIC ARCHIVING - </strong> Rarebit has an <strong>archive page</strong> that displays every comic in a list, and automatically updates whenever you upload
-                                a new comic. Control how the archive is displayed, including <strong>what order</strong> you want the comics to be listed in, or whether you want
-                                <strong>page numbers</strong> to be displayed. You can even give each listed comic its own <strong>thumbnail.</strong>
-                            </li>
-                        </div>
-                        <div class="col-lg-5 col-md-12 align-self-center text-center">
-                            <img src="img/gif2.gif" class="imgFit" width="500" alt="" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-7 col-md-12">
-                            <li>
-                                <strong>EASILY CREATE SUBPAGES - </strong> The template includes an easy way to make stuff like <strong>Character pages</strong> or <strong>About pages</strong>,
-                                including a (somewhat rudimentary) <strong>navbar</strong> that persists across them.
-                            </li>
-                            <li>
-                                <strong>DON'T MAKE READERS SCROLL PAST THE HEADER EVERY TIME - </strong> when you click to a new page, it
-                                <strong>automatically jumps down to where the comics are</strong> so your reader doesn't have to scroll past a gigantic header every time they flip the page. You can
-                                toggle this on and off too, of course.
-                            </li>
-                            <li>
-                                <strong>MOBILE FRIENDLY - </strong> The entire template is carefully optimized to look good on <strong>multiple different screen sizes,</strong> including mobile
-                                devices.
-                            </li>
-                        </div>
-                        <div class="col-lg-5 col-md-12 align-self-center text-center">
-                            <img src="img/gif3.gif" class="imgFit" width="500" alt="" />
-                        </div>
-                    </div>
-                </ul>
-            </div>
-
-            <!-- are you using rarebit -->
-            <div class="row text-center align-items-center pb-4">
-                <h1><strong>Some webcomics that use Rarebit!</strong></h1>
-                <h3>(some comics may contain NSFW content)</h3>
-                <div>
-                    <a href="https://ruthanddianne.neocities.org"> <img src="img/rarebitusers/rd.png" alt="Ruth & Dianne are Starting a Band" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="http://artifice.cf"> <img src="img/rarebitusers/artifice.jpg" alt="The Artifice Flies Again!" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://netherrage1.neocities.org"> <img src="img/rarebitusers/randomevents.jpg" alt="Random Events" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://vsitante.neocities.org/midnightglow/index.html"> <img src="img/rarebitusers/ps468x60_gif.gif" alt="Midnight Glow" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://lilyintherough.com"> <img src="img/rarebitusers/litr.png" alt="Lily in the Rough" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://hollymacycomic.com"> <img src="img/rarebitusers/hollymacy.png" alt="Holly & Macy And Everyone Else" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://vertpush.neocities.org/RAREBIT/index.html"> <img src="img/rarebitusers/thomas.png" alt="Thomas & His Bucket Full of Something" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://scumsuck.com/comics/justgirlythings/index.html"> <img src="img/rarebitusers/justgirlythings.png" alt="Just Girly Things" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://atcb.neocities.org"> <img src="img/rarebitusers/atcb.png" alt="All Trans Cover Band" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://brotherswebcomic.com"> <img src="img/rarebitusers/brothers.png" alt="Brothers" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://bunburrying.gay/DoF/index.html"> <img src="img/rarebitusers/dreamoffire.png" alt="Dream of Fire" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://tueat2.com"> <img src="img/rarebitusers/ta2.png" alt="Tue@2" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://runegod.net/MRAEG/"> <img src="img/rarebitusers/mraeg.png" alt="My Roomie's an E-Girl" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://runegod.neocities.org/OTT/"> <img src="img/rarebitusers/offthetable.png" alt="Off The Table" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://noodledesk.net/comic/index.html"> <img src="img/rarebitusers/noodledesk.png" alt="Noodledesk" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://caltonia.neocities.org/"> <img src="img/rarebitusers/caltonia.png" alt="Caltonia" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://priestwife.neocities.org"> <img src="img/rarebitusers/priestwife.png" alt="The Priestwife" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://teomodo.neocities.org/comic.html"> <img src="img/rarebitusers/nevereverett.png" alt="Never Everett" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://waw.stefan.ovh"> <img src="img/rarebitusers/kiwistories.PNG" alt="Kiwi Stories" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://photuricomix.com"> <img src="img/rarebitusers/photurielectronics.gif" alt="Photuri Electronics" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://bighatwizardcurses.com"> <img src="img/rarebitusers/bhwc.jpg" alt="Big Hat Wizard Curses" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://bigtownweirdo.neocities.org/"> <img src="img/rarebitusers/gap.png" alt="Gears and Puppeteer" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://blankbarrel.neocities.org"> <img src="img/rarebitusers/n6.gif" alt="N6" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://crocodilerock.neocities.org/"> <img src="img/rarebitusers/crocodilerock.png" alt="Crocodile Rock" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://daybreakercomic.neocities.org"> <img src="img/rarebitusers/daybreaker.png" alt="Daybreaker" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://lenney.neocities.org/pragmatist/"> <img src="img/rarebitusers/pragmatist.png" alt="Pragmatist" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://we-wasted-our-weekend.neocities.org"> <img src="img/rarebitusers/wastedweekend.png" alt="We Wasted Our Weekend" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://bubbledx.com"> <img src="img/rarebitusers/bubbledx.png" alt="Bubble DX" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://tiptheferrymen.com/"> <img src="img/rarebitusers/tiptheferrymen.png" alt="Tip The Ferrymen" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://worstthingthateverhappened.neocities.org"> <img src="img/rarebitusers/wtteh.png" alt="Worst Thing That Ever Happened" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://mylittlecancerbuddy.net"> <img src="img/rarebitusers/cbuddy.jpg" alt="My Little Cancer Buddy" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://flabbergastcomic.com"> <img src="img/rarebitusers/flabbergast.png" alt="Flabergast" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://mildegard.ru/es_comic.html"> <img src="img/rarebitusers/coldobsidian.jpg" alt="Cold Obsidian" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://giftscomic.com"> <img src="img/rarebitusers/wanderingice.jpg" alt="Gifts of Wandering Ice" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                    <a href="https://jakechirak.com/bloodklot/"> <img src="https://jakechirak.com/bloodklot/bloodklotbanner.gif" alt="Blood Klot" class="imgFit2 pb-1 imgLink" width="500" /></a>
-                </div>
-            </div>
-
-            <!-- who made this -->
-            <div class="row text-center">
-                <h1>
-                    <strong>Who did this?</strong> <img src="img/crylaugh.png" height="60" alt="" /><img src="img/crylaugh.png" height="60" alt="" /><img src="img/crylaugh.png" height="60" alt="" />
-                </h1>
-                <h3>
-                    Rarebit was made by <a href="https://dianasroom.org"><strong>diana</strong></a>, from a basic concept by <a href="https://dannarchy.com"><strong>dannarchy</strong></a>.
-                </h3>
-            </div>
-
-            <div class="row text-center align-self-center">
-                <h1>Want to support the project?</h1>
-                        <div class="col-lg-4 col-md-12 align-self-center text-center">
-                            <img src="img/comic3.png" class="imgFit2" width="500" alt="" />
-                        </div>
-                        <div class="col-lg-4 col-md-12 text-center">
-                            <h3><a href="https://ko-fi.com/geno7_"><strong>buy diana a coffee here</strong></a>, or you can become a member of the <a href="https://www.patreon.com/dianafunclub"><strong>Diana Fun Club!</strong></a> (patreon) it's much appreciated!</h3>~
-                        </div>
-                        <div class="col-lg-4 col-md-12 align-self-center text-center">
-                            <img src="img/comic4.png" class="imgFit2" width="500" alt="" />
-                        </div>
-                    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rarebit is a free, open-source HTML and JavaScript webcomic template. No extensions needed—just download and plug your comics in."
+    />
+    <title>Rarebit | HTML Webcomic Template</title>
+    <link rel="icon" href="img/icon.png" type="image/png" />
+    <!-- Preconnect to CDNs for faster resource loading -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Critical CSS: preload for faster first paint -->
+    <link rel="preload" href="css/index.css" as="style" />
+    <link href="css/index.css" rel="stylesheet" media="all" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Limelight&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <main id="main-content" class="container">
+      <div class="row pt-5">
+        <!-- title -->
+        <div class="col-12 text-center">
+          <div id="logo">
+            <img
+              src="img/rarebitlogo.png"
+              alt="Rarebit"
+              class="imgFit"
+              width="900"
+              decoding="async"
+            />
+          </div>
+          <h1><strong>A free, open-source WEBCOMIC TEMPLATE</strong></h1>
+          <h2><strong>Built in HTML and JavaScript</strong></h2>
         </div>
-    </body>
+      </div>
+
+      <div class="row sticky-top topButtons">
+        <hr />
+        <!-- download button -->
+        <div class="col-sm-6 col-xs-12 text-center">
+          <div>
+            <img
+              src="img/rarebitlogo_fiend.png"
+              width="60"
+              height="60"
+              alt=""
+            />
+            <p>
+              <a
+                href="downloads/rarebit-1.5.zip"
+                class="btn btn-lg btn-light btn-outline-dark"
+                ><i class="fas fa-download" aria-hidden="true"></i>
+                <strong>DOWNLOAD</strong></a
+              >
+            </p>
+            <p>
+              Latest Release: v1.5 (<a
+                href="https://github.com/geno7/Rarebit/releases"
+                >Older Releases</a
+              >)
+            </p>
+          </div>
+        </div>
+        <!-- demo -->
+        <div class="col-sm-6 col-xs-12 text-center">
+          <div>
+            <a
+              href="rarebit/index.html"
+              class="btn btn-lg btn-light btn-outline-dark"
+              ><i class="fas fa-code" aria-hidden="true"></i>
+              <strong>VIEW LIVE DEMO</strong></a
+            >
+            <img src="img/rarebitlogo_guy.png" width="60" height="60" alt="" />
+            <p>Get an idea of what Rarebit can do.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 col-sm-12 text-center">
+          <img
+            src="img/comic1.png"
+            alt=""
+            class="imgFit2"
+            width="400"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="col-lg-4 col-md-12 text-center">
+          <h3>
+            If you're a <strong>webcomic artist</strong> who wants to be in
+            <strong>complete control</strong> of their domain and how their
+            comic is presented, but the idea of using <strong>Tumblr</strong> or
+            <strong>WordPress with ComicPress</strong> sounds unappetizing,
+            <strong>Rarebit</strong> is for you.
+          </h3>
+        </div>
+        <div class="col-lg-4 col-md-12 text-center">
+          <img
+            src="img/comic2.png"
+            alt=""
+            class="imgFit2"
+            width="400"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="col-12 text-center">
+          <h2>
+            <strong
+              >No extensions needed and barely any coding experience
+              needed</strong
+            >
+          </h2>
+          <p>
+            <strong>Rarebit</strong> is an
+            <strong>HTML Webcomic Template</strong> written in
+            <strong>simple and extensively commented code</strong> that even an
+            HTML/JS beginner can figure it out, but modular enough that an
+            HTML/JS pro can make it special. Everything is done in HTML and
+            vanilla JavaScript, you don't need Bootstrap or JQuery or anything.
+            <strong>Just download the template and plug your comics in.</strong>
+          </p>
+        </div>
+      </div>
+      <!-- list of features + demonstration gifs -->
+      <div class="row">
+        <h1 class="text-center"><strong>Features</strong></h1>
+        <ul>
+          <div class="row">
+            <div class="col-lg-7 col-md-12">
+              <li>
+                <strong>All ON ONE PAGE -</strong> No need to give each comic
+                page its own HTML page - Rarebit only uses one, and it uses JS
+                to <strong>give each page its own url</strong> by appending.
+                This means only having to edit one page if you want to mess with
+                the layout.
+              </li>
+              <li>
+                <strong>EVERYTHING IS MADE TO BE EASILY TOGGLEABLE - </strong>
+                including the <strong>directory</strong> where comics are kept,
+                the <strong>file types</strong> of your comics, the
+                <strong>naming convention</strong> of your comic files, whether
+                to display the
+                <strong
+                  >FIRST COMIC or the LATEST COMIC on the homepage...</strong
+                >
+              </li>
+            </div>
+            <div class="col-lg-5 col-md-12 align-self-center text-center">
+              <img
+                src="img/gif1.gif"
+                class="imgFit"
+                width="500"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 col-md-12">
+              <li>
+                <strong>LOTS OF NAVIGATION OPTIONS -</strong> let readers flip
+                through pages with the classic
+                <strong>FIRST, PREVIOUS, NEXT and LATEST</strong> buttons, but
+                also give them the option to
+                <strong>click on a page to go to the next one,</strong> or use
+                the <strong>ARROW KEYS or WSAD</strong> to navigate. Each
+                navigation option can be toggled on and off.
+              </li>
+              <li>
+                <strong>PAGE DATA CONTROL -</strong> give
+                <strong>each page</strong> of your comic its own unique
+                <strong>Title, Alt Text and Author's Note section - </strong>
+                still all on one HTML page.
+              </li>
+              <li>
+                <strong>MIGRATING FROM WEBTOONS?</strong> is your comic really
+                vertical with pages that are split into multiple separate image
+                files? Don't worry,
+                <strong
+                  >Rarebit supports splitting one comic page up into multiple
+                  files and displaying them as one.</strong
+                >
+              </li>
+              <li>
+                <strong>AUTOMATIC ARCHIVING - </strong> Rarebit has an
+                <strong>archive page</strong> that displays every comic in a
+                list, and automatically updates whenever you upload a new comic.
+                Control how the archive is displayed, including
+                <strong>what order</strong> you want the comics to be listed in,
+                or whether you want <strong>page numbers</strong> to be
+                displayed. You can even give each listed comic its own
+                <strong>thumbnail.</strong>
+              </li>
+            </div>
+            <div class="col-lg-5 col-md-12 align-self-center text-center">
+              <img
+                src="img/gif2.gif"
+                class="imgFit"
+                width="500"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 col-md-12">
+              <li>
+                <strong>EASILY CREATE SUBPAGES - </strong> The template includes
+                an easy way to make stuff like
+                <strong>Character pages</strong> or
+                <strong>About pages</strong>, including a (somewhat rudimentary)
+                <strong>navbar</strong> that persists across them.
+              </li>
+              <li>
+                <strong
+                  >DON'T MAKE READERS SCROLL PAST THE HEADER EVERY TIME -
+                </strong>
+                when you click to a new page, it
+                <strong
+                  >automatically jumps down to where the comics are</strong
+                >
+                so your reader doesn't have to scroll past a gigantic header
+                every time they flip the page. You can toggle this on and off
+                too, of course.
+              </li>
+              <li>
+                <strong>MOBILE FRIENDLY - </strong> The entire template is
+                carefully optimized to look good on
+                <strong>multiple different screen sizes,</strong> including
+                mobile devices.
+              </li>
+            </div>
+            <div class="col-lg-5 col-md-12 align-self-center text-center">
+              <img
+                src="img/gif3.gif"
+                class="imgFit"
+                width="500"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </ul>
+      </div>
+
+      <!-- are you using rarebit -->
+      <div class="row text-center align-items-center pb-4">
+        <h1><strong>Some webcomics that use Rarebit!</strong></h1>
+        <h3>(some comics may contain NSFW content)</h3>
+        <div>
+          <a href="https://ruthanddianne.neocities.org">
+            <img
+              src="img/rarebitusers/rd.png"
+              alt="Ruth &amp; Dianne are Starting a Band"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="http://artifice.cf">
+            <img
+              src="img/rarebitusers/artifice.jpg"
+              alt="The Artifice Flies Again!"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://netherrage1.neocities.org">
+            <img
+              src="img/rarebitusers/randomevents.jpg"
+              alt="Random Events"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://vsitante.neocities.org/midnightglow/index.html">
+            <img
+              src="img/rarebitusers/ps468x60_gif.gif"
+              alt="Midnight Glow"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://lilyintherough.com">
+            <img
+              src="img/rarebitusers/litr.png"
+              alt="Lily in the Rough"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://hollymacycomic.com">
+            <img
+              src="img/rarebitusers/hollymacy.png"
+              alt="Holly & Macy And Everyone Else"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://vertpush.neocities.org/RAREBIT/index.html">
+            <img
+              src="img/rarebitusers/thomas.png"
+              alt="Thomas & His Bucket Full of Something"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://scumsuck.com/comics/justgirlythings/index.html">
+            <img
+              src="img/rarebitusers/justgirlythings.png"
+              alt="Just Girly Things"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://atcb.neocities.org">
+            <img
+              src="img/rarebitusers/atcb.png"
+              alt="All Trans Cover Band"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://brotherswebcomic.com">
+            <img
+              src="img/rarebitusers/brothers.png"
+              alt="Brothers"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://bunburrying.gay/DoF/index.html">
+            <img
+              src="img/rarebitusers/dreamoffire.png"
+              alt="Dream of Fire"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://tueat2.com">
+            <img
+              src="img/rarebitusers/ta2.png"
+              alt="Tue@2"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://runegod.net/MRAEG/">
+            <img
+              src="img/rarebitusers/mraeg.png"
+              alt="My Roomie's an E-Girl"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://runegod.neocities.org/OTT/">
+            <img
+              src="img/rarebitusers/offthetable.png"
+              alt="Off The Table"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://noodledesk.net/comic/index.html">
+            <img
+              src="img/rarebitusers/noodledesk.png"
+              alt="Noodledesk"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://caltonia.neocities.org/">
+            <img
+              src="img/rarebitusers/caltonia.png"
+              alt="Caltonia"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://priestwife.neocities.org">
+            <img
+              src="img/rarebitusers/priestwife.png"
+              alt="The Priestwife"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://teomodo.neocities.org/comic.html">
+            <img
+              src="img/rarebitusers/nevereverett.png"
+              alt="Never Everett"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://waw.stefan.ovh">
+            <img
+              src="img/rarebitusers/kiwistories.PNG"
+              alt="Kiwi Stories"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://photuricomix.com">
+            <img
+              src="img/rarebitusers/photurielectronics.gif"
+              alt="Photuri Electronics"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://bighatwizardcurses.com">
+            <img
+              src="img/rarebitusers/bhwc.jpg"
+              alt="Big Hat Wizard Curses"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://bigtownweirdo.neocities.org/">
+            <img
+              src="img/rarebitusers/gap.png"
+              alt="Gears and Puppeteer"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://blankbarrel.neocities.org">
+            <img
+              src="img/rarebitusers/n6.gif"
+              alt="N6"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://crocodilerock.neocities.org/">
+            <img
+              src="img/rarebitusers/crocodilerock.png"
+              alt="Crocodile Rock"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://daybreakercomic.neocities.org">
+            <img
+              src="img/rarebitusers/daybreaker.png"
+              alt="Daybreaker"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://lenney.neocities.org/pragmatist/">
+            <img
+              src="img/rarebitusers/pragmatist.png"
+              alt="Pragmatist"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://we-wasted-our-weekend.neocities.org">
+            <img
+              src="img/rarebitusers/wastedweekend.png"
+              alt="We Wasted Our Weekend"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://bubbledx.com">
+            <img
+              src="img/rarebitusers/bubbledx.png"
+              alt="Bubble DX"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://tiptheferrymen.com/">
+            <img
+              src="img/rarebitusers/tiptheferrymen.png"
+              alt="Tip The Ferrymen"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://worstthingthateverhappened.neocities.org">
+            <img
+              src="img/rarebitusers/wtteh.png"
+              alt="Worst Thing That Ever Happened"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://mylittlecancerbuddy.net">
+            <img
+              src="img/rarebitusers/cbuddy.jpg"
+              alt="My Little Cancer Buddy"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://flabbergastcomic.com">
+            <img
+              src="img/rarebitusers/flabbergast.png"
+              alt="Flabergast"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://mildegard.ru/es_comic.html">
+            <img
+              src="img/rarebitusers/coldobsidian.jpg"
+              alt="Cold Obsidian"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://giftscomic.com">
+            <img
+              src="img/rarebitusers/wanderingice.jpg"
+              alt="Gifts of Wandering Ice"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <a href="https://jakechirak.com/bloodklot/">
+            <img
+              src="https://jakechirak.com/bloodklot/bloodklotbanner.gif"
+              alt="Blood Klot"
+              class="imgFit2 pb-1 imgLink"
+              width="500"
+              height="55"
+              loading="lazy"
+              decoding="async"
+          /></a>
+        </div>
+      </div>
+
+      <!-- who made this -->
+      <div class="row text-center">
+        <h1>
+          <strong>Who did this?</strong>
+          <img
+            src="img/crylaugh.png"
+            width="60"
+            height="60"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><img
+            src="img/crylaugh.png"
+            width="60"
+            height="60"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><img
+            src="img/crylaugh.png"
+            width="60"
+            height="60"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </h1>
+        <h3>
+          Rarebit was made by
+          <a href="https://dianasroom.org"><strong>diana</strong></a
+          >, from a basic concept by
+          <a href="https://dannarchy.com"><strong>dannarchy</strong></a
+          >.
+        </h3>
+      </div>
+    </main>
+    <footer class="text-center align-self-center container pb-5">
+      <div class="row">
+        <h1>Want to support the project?</h1>
+        <div class="col-lg-4 col-md-12 align-self-center text-center">
+          <img
+            src="img/comic3.png"
+            class="imgFit2"
+            width="500"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="col-lg-4 col-md-12 text-center">
+          <h3>
+            <a href="https://ko-fi.com/geno7_"
+              ><strong>buy diana a coffee here</strong></a
+            >, or you can become a member of the
+            <a href="https://www.patreon.com/dianafunclub"
+              ><strong>Diana Fun Club!</strong></a
+            >
+            (patreon) it's much appreciated!
+          </h3>
+          ~
+        </div>
+        <div class="col-lg-4 col-md-12 align-self-center text-center">
+          <img
+            src="img/comic4.png"
+            class="imgFit2"
+            width="500"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

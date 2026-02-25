@@ -120,10 +120,13 @@ header #nav {
   background-color:#ffffff;
   outline: 3px solid #000000;
   margin: auto;
-  padding: 3px;
-  padding-top: 0px;
+  padding: 1rem;
   width: 900px;
   max-width: 98%;
+}
+
+#author-notes-heading {
+  margin-top: 0;
 }
 
 /* ARCHIVE PAGE */

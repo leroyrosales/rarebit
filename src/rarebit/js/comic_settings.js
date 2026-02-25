@@ -4,7 +4,8 @@
 
 //comic_archive has more settings pertaining to the archive page, and comic_show has settings pertaining to the main place that pages of your comic are displayed.
 
-let pg = Number(findGetParameter("pg")); //make "pg" mean the current page number (this line doesnt work unless I put it here, if you're inexperienced with js dont worry about it)
+// Current page number from URL: ?page=6 (legacy ?pg= still works)
+let pg = Number(findGetParameter("page") || findGetParameter("pg"));
 
 ////////////////////////
 //VARIABLES FOR TWEAKING
