@@ -1,43 +1,117 @@
+/* Theme: override --color-* and --font-* in :root to customize */
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-highlight: #b30000;
+  --color-focus-ring: #0066cc;
+  --font-display: 'Limelight', cursive;
+  --font-body: 'Old Standard TT', serif;
+  --img-fit-max-width: 98%;
+  --img-fit-width: 900px;
+  --img-fit2-width: 400px;
+}
+
+/* Base */
 p, li {
-  font-size: 20px; }
+  font-size: 20px;
+}
 
 h1, h2 {
-  font-family: 'Limelight', cursive;
-  color: #000000; }
+  font-family: var(--font-display);
+  color: var(--color-black);
+}
 
 h3, p, li, .btn {
-  font-family: 'Old Standard TT', serif; }
+  font-family: var(--font-body);
+}
 
 body, .topButtons {
-  background-color: #ffffff; }
+  background-color: var(--color-white);
+}
 
 ul {
-  list-style-position: inside; }
+  list-style-position: inside;
+}
 
 li {
-  margin: 10px 0; }
+  margin: 10px 0;
+}
 
+/* Images */
 .imgFit {
-  max-width: 98%;
-  width: 900px; }
+  max-width: var(--img-fit-max-width);
+  width: var(--img-fit-width);
+}
 
 .imgFit2 {
-  max-width: 98%;
-  width: 400px; }
+  max-width: var(--img-fit-max-width);
+  width: var(--img-fit2-width);
+}
 
+/*
+ * Native CSS nesting example (no preprocessor).
+ * Supported in modern browsers (Chrome 112+, Safari 16.5+, Firefox 117+).
+ * The & refers to the parent selector (.imgLink).
+ */
 .imgLink {
-  transition: 0.2s; }
+  transition: transform 0.2s ease;
 
-.imgLink:hover {
-  cursor: pointer;
-  -webkit-transform: scale(1.01);
-  transform: scale(1.05); }
+  &:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+  }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .imgLink {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Links */
 a {
-  color: #000000; }
+  color: var(--color-black);
+}
 
 a:hover {
-  color: #ff0000; }
+  color: var(--color-highlight);
+}
 
+/* Focus: visible outline for keyboard users */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Skip link: off-screen until focused */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Buttons */
 .btn-outline-dark {
-  border: 3px solid #000000; }
+  border: 3px solid var(--color-black);
+}
